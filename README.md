@@ -1,106 +1,199 @@
-# House Price Prediction
+# 🏠 House Price Prediction 
 
-# About This Project
+## About the Project
 
-During this project, I worked on predicting house prices using Machine Learning. The idea was to understand how different house features such as area, number of bedrooms, bathrooms, parking space, furnishing status, and other facilities affect the final price of a house.
+This project focuses on predicting house prices using Machine Learning based on different features of a house. The main objective was to understand how different property characteristics influence the final selling price and build a model that can estimate the price of a house with reasonable accuracy.
 
-The project starts with understanding and cleaning the dataset, followed by data preprocessing, visualization, model training, and performance evaluation.
+The project covers the complete machine learning workflow, starting from data exploration and preprocessing to model training, evaluation, visualization, and finally a simple Streamlit web application where users can enter house details and get a predicted price.
 
 # Dataset Information
 
-The dataset contains information about 545 houses with 13 different attributes.
+The dataset contains information about **545 houses** with **13 attributes** describing different features of a property.
 
-Some important features available in the dataset are:
+### Features
 
-* Area
-* Bedrooms
-* Bathrooms
-* Stories
-* Parking
-* Main Road Access
-* Guest Room
-* Basement
-* Air Conditioning
-* Preferred Area
-* Furnishing Status
+- Area
+- Bedrooms
+- Bathrooms
+- Stories
+- Parking
+- Main Road Access
+- Guest Room
+- Basement
+- Hot Water Heating
+- Air Conditioning
+- Preferred Area
+- Furnishing Status
 
-The target variable of this project is **Price**, which represents the selling price of the house.
+### Target Variable
 
-# What I Did
+**Price** – Selling price of the house.
 
-Data Understanding :
-First, I loaded the dataset and explored its structure. I checked the number of rows and columns, identified the target variable, and verified whether any missing values were present.
+# Project Workflow
 
-Data Preprocessing :
-After analyzing the dataset, I checked for duplicate records and converted all categorical features into numerical values using One-Hot Encoding so that they could be used for machine learning models.
+### 1. Data Understanding
 
-Model Building :
-I trained two different machine learning models:
+- Loaded the dataset using Pandas
+- Explored rows, columns, and data types
+- Identified the target variable
+- Checked missing values
+- Checked duplicate records
 
-* Linear Regression
-* Random Forest Regressor
+### 2. Data Preprocessing
 
-The dataset was divided into training and testing sets using an 80:20 split.
+- Converted categorical columns into numerical values using **One-Hot Encoding**
+- Prepared the dataset for machine learning models
 
-Model Evaluation :
-To compare both models, I used:
-* MAE (Mean Absolute Error)
-* RMSE (Root Mean Squared Error)
-* R² Score
+### 3. Data Visualization
 
-After evaluation, Linear Regression performed slightly better overall and was selected as the final model.
+Different visualizations were created to understand the dataset better.
 
-Visualizations :
-Several charts were created to better understand the dataset:
+- Distribution of House Prices
+- Correlation Heatmap
+- Feature Correlation with House Price
+- Actual vs Predicted Price
+- Area vs House Price
 
-* House Price Distribution
-* Correlation Heatmap
-* Feature Correlation with Price
-* Actual vs Predicted Price
-* Area vs Price Relationship
+These charts helped in identifying important relationships between different features and the target variable.
 
-These visualizations helped in understanding which features have the strongest impact on house prices.
+### 4. Model Building
 
-Key Observations :
-While working on the project, I noticed that house area has the strongest influence on price. Houses with larger areas generally have higher prices.
+Two regression models were trained.
 
-Bathrooms, air conditioning, and the number of stories also showed a positive relationship with house prices.
+- Linear Regression
+- Random Forest Regressor
 
-Another interesting observation was that Linear Regression performed slightly better than Random Forest on this dataset, even though Random Forest is usually considered a more powerful model. This happened because the dataset is relatively small and the relationships between features and price are mostly linear.
+The dataset was divided into:
+
+- **80% Training Data**
+- **20% Testing Data**
+
+### 5. Model Evaluation
+
+The models were compared using:
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R² Score
+
+After comparing both models, **Linear Regression** performed slightly better on this dataset and was selected as the final prediction model.
+
+# Results
+
+| Model | MAE | RMSE | R² Score |
+|------|------:|------:|------:|
+| Linear Regression | 736886 | 910873 | 0.756 |
+| Random Forest | 709986 | 939765 | 0.740 |
+
+Although Random Forest achieved a slightly lower MAE, Linear Regression provided a better overall balance with a higher R² score and lower RMSE.
+
+---
+
+# Key Observations
+
+Some interesting observations from the project were:
+
+- House area has the strongest impact on house price.
+- Houses with larger areas generally have higher selling prices.
+- Bathrooms and air conditioning also contribute positively to price.
+- Linear Regression performed slightly better than Random Forest for this dataset because the dataset is relatively small and the relationship between features and price is mostly linear.
+
+# Streamlit Application
+
+A simple Streamlit application was developed to make the project interactive.
+
+The application allows users to:
+
+- Enter house details
+- Predict house price instantly
+- View prediction in a user-friendly interface
+
+Run the application using:
+
+```bash
+streamlit run app.py
+```
 
 # Technologies Used
 
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* Jupyter Notebook
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Joblib
+- Streamlit
+- Jupyter Notebook
 
 # Project Structure
 
+```
 HousePricePrediction_Ronak/
-
+│
 ├── analysis.ipynb
-
+├── app.py
+├── model.pkl
 ├── Housing.csv
-
+├── requirements.txt
+├── README.md
 ├── summary.docx
-
 ├── summary.pdf
+│
+├── charts/
+│   ├── chart1_price_distribution.png
+│   ├── chart2_correlation_heatmap.png
+│   ├── chart3_price_correlation.png
+│   ├── chart4_actual_vs_predicted.png
+│   └── chart5_area_vs_price.png
+│
+└── .gitignore
+```
 
-└── charts/
+# How to Run
 
-   ├── chart1_price_distribution.png
+### Clone the repository
 
-   ├── chart2_correlation_heatmap.png
+```bash
+git clone https://github.com/Ronak191219/HousePrice-Prediction.git
+```
 
-   ├── chart3_price_correlation.png
+### Open the project folder
 
-   ├── chart4_actual_vs_predicted.png
+```bash
+cd HousePrice-Prediction
+```
 
-   └── chart5_area_vs_price.png
+### Install required libraries
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run the Streamlit application
+
+```bash
+streamlit run app.py
+```
+
+After running the above command, open the local Streamlit URL shown in the terminal and enter the house details to predict the estimated price.
+
+# Project Output
+
+The project successfully predicts house prices using the trained Linear Regression model.
+
+Apart from prediction, the notebook also includes data preprocessing, model comparison, evaluation metrics, and several visualizations that explain the relationship between different housing features and house prices.
+
+# Future Improvements
+
+Some possible improvements for this project include:
+
+- Training with a larger dataset
+- Trying advanced regression models like XGBoost or CatBoost
+- Deploying the application online
+- Improving the Streamlit user interface
+- Adding more house-related features such as location and nearby facilities
 
 # Conclusion
 
-This project helped me understand the complete machine learning workflow, starting from data analysis and preprocessing to model training and evaluation. Through this project, I gained practical experience in handling real-world data, creating visualizations, comparing models, and making predictions using machine learning techniques.
+Working on this project helped me understand the complete machine learning pipeline in a practical way. From cleaning the data to comparing different models and building a small web application, every step provided hands-on experience. It also showed how data visualization and proper evaluation help in selecting the right model instead of simply choosing the most complex one.
