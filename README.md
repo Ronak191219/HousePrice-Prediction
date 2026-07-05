@@ -1,16 +1,30 @@
-# 🏠 House Price Prediction 
+# 🏠 House Price Prediction using Machine Learning
 
-## About the Project
+A Machine Learning web application that predicts house prices based on property features such as area, bedrooms, bathrooms, parking, furnishing status, and other amenities.
 
-This project focuses on predicting house prices using Machine Learning based on different features of a house. The main objective was to understand how different property characteristics influence the final selling price and build a model that can estimate the price of a house with reasonable accuracy.
+## 🔗 Quick Links
 
-The project covers the complete machine learning workflow, starting from data exploration and preprocessing to model training, evaluation, visualization, and finally a simple Streamlit web application where users can enter house details and get a predicted price.
+- 🚀 **Live Demo:** https://house-price-prediction-ronak.streamlit.app/
 
-# Dataset Information
+💡 Try the live application to explore real-time employee attrition predictions through an interactive Streamlit interface.
 
-The dataset contains information about **545 houses** with **13 attributes** describing different features of a property.
+---
 
-### Features
+## 📌 Project Overview
+
+This project aims to predict house prices using Machine Learning by analyzing various property features. It covers the complete ML pipeline including data preprocessing, exploratory data analysis (EDA), model training, evaluation, and deployment using Streamlit.
+
+The application allows users to enter house details through an interactive web interface and instantly receive the estimated house price.
+
+---
+
+## 📊 Dataset Information
+
+- **Dataset Size:** 545 Houses
+- **Features:** 13
+- **Target Variable:** House Price
+
+### Features Used
 
 - Area
 - Bedrooms
@@ -25,96 +39,86 @@ The dataset contains information about **545 houses** with **13 attributes** des
 - Preferred Area
 - Furnishing Status
 
-### Target Variable
+---
 
-**Price** – Selling price of the house.
+## ⚙️ Project Workflow
 
-# Project Workflow
+### 1️⃣ Data Understanding
 
-### 1. Data Understanding
-
-- Loaded the dataset using Pandas
-- Explored rows, columns, and data types
-- Identified the target variable
-- Checked missing values
+- Loaded dataset using Pandas
+- Explored data structure
+- Checked data types
+- Verified missing values
 - Checked duplicate records
 
-### 2. Data Preprocessing
+### 2️⃣ Data Preprocessing
 
-- Converted categorical columns into numerical values using **One-Hot Encoding**
-- Prepared the dataset for machine learning models
+- Applied One-Hot Encoding on categorical features
+- Prepared data for machine learning models
+- Split dataset into Training and Testing sets (80:20)
 
-### 3. Data Visualization
+### 3️⃣ Exploratory Data Analysis (EDA)
 
-Different visualizations were created to understand the dataset better.
+Created visualizations including:
 
-- Distribution of House Prices
-- Correlation Heatmap
-- Feature Correlation with House Price
-- Actual vs Predicted Price
-- Area vs House Price
+- 📈 House Price Distribution
+- 🔥 Correlation Heatmap
+- 📊 Feature Correlation with Price
+- 🎯 Actual vs Predicted Price
+- 🏡 Area vs House Price
 
-These charts helped in identifying important relationships between different features and the target variable.
+These visualizations helped identify the most influential features affecting house prices.
 
-### 4. Model Building
+---
 
-Two regression models were trained.
+## 🤖 Machine Learning Models
+
+The following regression models were trained and compared:
 
 - Linear Regression
 - Random Forest Regressor
 
-The dataset was divided into:
+---
 
-- **80% Training Data**
-- **20% Testing Data**
-
-### 5. Model Evaluation
-
-The models were compared using:
-
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
-- R² Score
-
-After comparing both models, **Linear Regression** performed slightly better on this dataset and was selected as the final prediction model.
-
-# Results
+## 📊 Model Performance
 
 | Model | MAE | RMSE | R² Score |
 |------|------:|------:|------:|
-| Linear Regression | 736886 | 910873 | 0.756 |
-| Random Forest | 709986 | 939765 | 0.740 |
+| Linear Regression | 736,886 | 910,873 | **0.756** |
+| Random Forest | 709,986 | 939,765 | 0.740 |
 
-Although Random Forest achieved a slightly lower MAE, Linear Regression provided a better overall balance with a higher R² score and lower RMSE.
+### ✅ Selected Model
+
+**Linear Regression**
+
+Reason:
+
+- Higher R² Score
+- Lower RMSE
+- Better overall performance on this dataset
 
 ---
 
-# Key Observations
+## 🔍 Key Insights
 
-Some interesting observations from the project were:
+- Larger houses generally have higher prices.
+- Area is the most influential feature for prediction.
+- Bathrooms and Air Conditioning positively impact house prices.
+- Linear Regression performs better because the dataset is relatively small and exhibits a mostly linear relationship.
 
-- House area has the strongest impact on house price.
-- Houses with larger areas generally have higher selling prices.
-- Bathrooms and air conditioning also contribute positively to price.
-- Linear Regression performed slightly better than Random Forest for this dataset because the dataset is relatively small and the relationship between features and price is mostly linear.
+---
 
-# Streamlit Application
+## 💻 Streamlit Web Application
 
-A simple Streamlit application was developed to make the project interactive.
-
-The application allows users to:
+The project includes a user-friendly Streamlit application where users can:
 
 - Enter house details
-- Predict house price instantly
-- View prediction in a user-friendly interface
+- Predict house prices instantly
+- Get results through an interactive interface
 
-Run the application using:
+---
 
-```bash
-streamlit run app.py
-```
-
-# Technologies Used
+## 🛠️ Technologies Used
 
 - Python
 - Pandas
@@ -126,10 +130,12 @@ streamlit run app.py
 - Streamlit
 - Jupyter Notebook
 
-# Project Structure
+---
+
+## 📂 Project Structure
 
 ```
-HousePricePrediction_Ronak/
+HousePrice-Prediction/
 │
 ├── analysis.ipynb
 ├── app.py
@@ -150,50 +156,70 @@ HousePricePrediction_Ronak/
 └── .gitignore
 ```
 
-# How to Run
+---
 
-### Clone the repository
+## 🚀 Installation
+
+### Clone Repository
 
 ```bash
 git clone https://github.com/Ronak191219/HousePrice-Prediction.git
 ```
 
-### Open the project folder
+### Navigate to Project Folder
 
 ```bash
 cd HousePrice-Prediction
 ```
 
-### Install required libraries
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Run the Streamlit application
+### Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-After running the above command, open the local Streamlit URL shown in the terminal and enter the house details to predict the estimated price.
+Open the local Streamlit URL shown in the terminal to start predicting house prices.
 
-# Project Output
+---
 
-The project successfully predicts house prices using the trained Linear Regression model.
+## 📸 Project Outputs
 
-Apart from prediction, the notebook also includes data preprocessing, model comparison, evaluation metrics, and several visualizations that explain the relationship between different housing features and house prices.
+The project includes:
 
-# Future Improvements
+- Complete Data Cleaning
+- Data Preprocessing
+- Exploratory Data Analysis
+- Model Comparison
+- Performance Evaluation
+- Interactive Streamlit Application
 
-Some possible improvements for this project include:
+---
 
-- Training with a larger dataset
-- Trying advanced regression models like XGBoost or CatBoost
-- Deploying the application online
-- Improving the Streamlit user interface
-- Adding more house-related features such as location and nearby facilities
+## 🔮 Future Improvements
 
-# Conclusion
+- Train using larger datasets
+- Implement XGBoost and CatBoost
+- Improve prediction accuracy
+- Enhance Streamlit UI/UX
+- Include location-based features
+- Add map integration
 
-Working on this project helped me understand the complete machine learning pipeline in a practical way. From cleaning the data to comparing different models and building a small web application, every step provided hands-on experience. It also showed how data visualization and proper evaluation help in selecting the right model instead of simply choosing the most complex one.
+---
+
+## 🎯 Conclusion
+
+This project provided hands-on experience with the complete Machine Learning workflow—from data preprocessing and visualization to model training, evaluation, and deployment. It demonstrates how proper feature analysis and model evaluation help in building an effective predictive application.
+
+---
+
+## 👨‍💻 Author
+
+**Ronak**
+
+GitHub: https://github.com/Ronak191219
